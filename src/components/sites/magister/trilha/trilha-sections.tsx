@@ -1,8 +1,9 @@
-import { BookOpen, Check, CirclePlay, GraduationCap, Layers, PencilRuler, Users } from "lucide-react";
+import { BookOpen, Check, CirclePlay, Download, GraduationCap, Layers, PencilRuler, Users } from "lucide-react";
 import Image from "next/image";
 import type { CatalogTotals, Course } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
 import { ASSETS, certificateLaws, links, trilhas, type Trilha } from "../content";
+import { ContactDialog } from "../home/contact-dialog";
 import { trilhaVisuals } from "../home/home-content";
 import { TrilhaCard } from "../home/trilhas";
 import { buttonStyles, ButtonArrow, Magis, Mark, SectionHeading, SparkleIcon } from "../home/ui";
@@ -68,6 +69,18 @@ export function TrilhaCourses({ trilha, courses, totals }: { trilha: Trilha; cou
         </ul>
 
         <CourseGrid courses={courses} theme={theme} />
+
+        <div className="mt-12 flex justify-center" data-animate="fadeUp">
+          <a
+            href={links.catalogo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonStyles.base, buttonStyles.outline, "w-full tablet:w-auto")}
+          >
+            <Download className="size-[18px]" aria-hidden="true" />
+            Baixar catálogo de cursos
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -109,10 +122,13 @@ export function TrilhaCertificado({ trilha, courses }: { trilha: Trilha; courses
               </li>
             ))}
           </ul>
-          <a href={links.signUp} className={cn(buttonStyles.base, buttonStyles.primary, "mt-8")}>
-            Teste por 14 dias grátis
+          <ContactDialog
+            interest={`Trilha ${trilha.title}`}
+            className={cn(buttonStyles.base, buttonStyles.primary, "mt-8")}
+          >
+            Leve para sua rede
             <ButtonArrow />
-          </a>
+          </ContactDialog>
         </div>
 
         <div className="relative mx-auto w-full max-w-[600px]" data-animate="fadeUp" data-delay={150}>

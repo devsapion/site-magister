@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { links } from "../content";
+import { ContactDialog } from "../home/contact-dialog";
 import { NumbersRibbon } from "../home/hero";
 import { buttonStyles, ButtonArrow, Magis, SparkleIcon } from "../home/ui";
 
@@ -104,10 +104,10 @@ export function AboutMagister({ className }: { className?: string }) {
             gamificação, comunidade e certificado válido em todo o território nacional.
           </p>
           <div className="mt-7 flex flex-col gap-3 tablet:flex-row">
-            <a href={links.signUp} className={cn(buttonStyles.base, buttonStyles.primary)}>
-              Teste por 14 dias grátis
+            <ContactDialog className={cn(buttonStyles.base, buttonStyles.primary)}>
+              Leve para sua rede
               <ButtonArrow />
-            </a>
+            </ContactDialog>
             <Link href="/" className={cn(buttonStyles.base, buttonStyles.outline)}>
               Quero saber mais
             </Link>

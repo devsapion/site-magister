@@ -59,10 +59,10 @@ Crie um `.env.local` na raiz quando precisar delas:
 | Variável                          | Uso                                                                       |
 | --------------------------------- | ------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`            | Origem pública do site, usada nas URLs de Open Graph                      |
-| `NEXT_PUBLIC_CONTACT_ENDPOINT`    | Endpoint que recebe os formulários de contato, demonstração e materiais (POST JSON) |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT`    | Endpoint que recebe as solicitações de proposta, os contatos e os downloads de materiais (POST JSON) e os entrega em comercial@sapion.com.br |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | Endpoint que recebe as inscrições na newsletter (POST JSON)               |
 
-Sem os endpoints, os formulários avisam que o envio ainda não está configurado.
+Sem `NEXT_PUBLIC_CONTACT_ENDPOINT`, a solicitação de proposta e o formulário de contato abrem, no aplicativo de e-mail do visitante, uma mensagem pronta para comercial@sapion.com.br. A newsletter avisa que o envio ainda não está configurado.
 
 ## Publicação
 
@@ -76,7 +76,9 @@ STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/site-magister npm run build # gera a p
 
 Sem `STATIC_EXPORT`, o build continua gerando o servidor standalone usado pelo Docker.
 
-Para os formulários funcionarem no site publicado, cadastre os endpoints como variáveis do repositório e repasse-as no passo de build do workflow.
+As solicitações de proposta, os contatos e os downloads de materiais são recebidos por um script na conta Google da Sapion, que os guarda em uma planilha e avisa comercial@sapion.com.br. A instalação está em [`scripts/lead-inbox/README.md`](scripts/lead-inbox/README.md).
+
+Os endpoints são cadastrados com os mesmos nomes em **Settings → Secrets and variables → Actions → Variables**. O workflow os repassa ao build na publicação seguinte.
 
 ## Conteúdo
 

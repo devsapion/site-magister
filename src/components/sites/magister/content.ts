@@ -7,8 +7,11 @@ export const links = {
   governo: "https://magister.sapion.com.br/governo/",
   login: "https://appmagister.com.br/login",
   app: "https://appmagister.com.br/",
-  signUp: "https://appmagister.com.br/login/sign_up",
-  subscribe: "https://appmagister.com.br/add-to-cart-plan/3",
+  catalogo: "https://appmagister.com.br/catalogo",
+  /** Individual plan: opens a WhatsApp chat with the message already written. */
+  subscribe: `https://wa.me/5527992055878?text=${encodeURIComponent(
+    "Olá! Quero saber mais sobre a assinatura individual da Sapion Magister.",
+  )}`,
   appStore: "https://apps.apple.com/us/app/sapion-magister/id6739249496",
   googlePlay: "https://play.google.com/store/apps/details?id=com.converta.appmagister",
   video: "https://www.youtube-nocookie.com/embed/2HUE36-zVds?si=vOmxd8ygjwhISP9A&controls=0",

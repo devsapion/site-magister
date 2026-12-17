@@ -8,6 +8,7 @@ import { withBasePath } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { useBlogSearch } from "../blog/use-blog-search";
 import { BarsIcon, CloseIcon } from "../icons";
+import { ContactDialog } from "./contact-dialog";
 import { homeLinks, logos, navItems, type HeaderLink } from "./home-content";
 import { ButtonArrow } from "./ui";
 
@@ -50,7 +51,7 @@ function SearchField({
  * Floating pill header in brand-purple glass. It stays fixed over the page; once the
  * visitor scrolls, the glass gets a little denser so it reads over any section.
  * The blog passes its own links (with a categories dropdown), turns on the search field and
- * drops the "Teste grátis" call to action.
+ * drops the "Solicitar proposta" call to action.
  */
 export function GlassHeader({
   links = navItems,
@@ -154,30 +155,26 @@ export function GlassHeader({
             ) : (
               <a
                 href={homeLinks.login}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-full px-5 py-[11px] text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-white/12"
               >
                 Sou aluno
               </a>
             )}
             {cta && (
-              <a
-                href={homeLinks.signUp}
-                className="group inline-flex items-center gap-2 rounded-full bg-mg-mint px-5 py-[11px] text-[15px] font-semibold text-mg-ink shadow-[0_8px_20px_-8px_rgba(60,200,100,0.9)] transition-all duration-300 hover:bg-white"
-              >
-                Teste grátis
+              <ContactDialog className="group inline-flex items-center gap-2 rounded-full bg-mg-mint px-5 py-[11px] text-[15px] font-semibold text-mg-ink shadow-[0_8px_20px_-8px_rgba(60,200,100,0.9)] transition-all duration-300 hover:bg-white">
+                Solicitar proposta
                 <ButtonArrow />
-              </a>
+              </ContactDialog>
             )}
           </div>
 
           <div className="ml-auto flex items-center gap-2 desktop:hidden">
             {cta && (
-              <a
-                href={homeLinks.signUp}
-                className="hidden rounded-full bg-mg-mint px-4 py-[9px] text-[14px] font-semibold text-mg-ink tablet:inline-flex"
-              >
-                Teste grátis
-              </a>
+              <ContactDialog className="hidden rounded-full bg-mg-mint px-4 py-[9px] text-[14px] font-semibold text-mg-ink tablet:inline-flex">
+                Solicitar proposta
+              </ContactDialog>
             )}
             <button
               type="button"
@@ -233,16 +230,15 @@ export function GlassHeader({
             <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/15 pt-3">
               <a
                 href={homeLinks.login}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-full border-2 border-white/40 py-3 text-center text-[15px] font-semibold"
               >
                 Sou aluno
               </a>
-              <a
-                href={homeLinks.signUp}
-                className="rounded-full bg-mg-mint py-3 text-center text-[15px] font-semibold text-mg-ink"
-              >
-                Teste grátis
-              </a>
+              <ContactDialog className="rounded-full bg-mg-mint py-3 text-center text-[15px] font-semibold text-mg-ink">
+                Solicitar proposta
+              </ContactDialog>
             </div>
           )}
         </div>

@@ -119,7 +119,6 @@ export function CourseGrid({ courses, theme }: { courses: Course[]; theme: Trilh
         open={open}
         theme={theme}
         onOpenChange={setOpen}
-        onIndexChange={setIndex}
         onClosed={() => setIndex(null)}
         returnFocus={openerRef}
       />

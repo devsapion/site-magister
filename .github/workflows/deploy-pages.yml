@@ -39,6 +39,11 @@ jobs:
           # "/site-magister" on github.io; empty once a custom domain is set.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Repository variables (Settings > Secrets and variables > Actions > Variables). The contact
+          # endpoint is the Google Apps Script in scripts/lead-inbox; without it, proposals open a
+          # ready-to-send e-mail in the visitor's mail app.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
+          NEXT_PUBLIC_NEWSLETTER_ENDPOINT: ${{ vars.NEXT_PUBLIC_NEWSLETTER_ENDPOINT }}
           NEXT_TELEMETRY_DISABLED: "1"
 
       - uses: actions/upload-pages-artifact@v5

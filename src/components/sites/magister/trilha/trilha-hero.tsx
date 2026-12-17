@@ -4,6 +4,7 @@ import type { CatalogTotals } from "@/lib/magister/courses";
 import { withBasePath } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { links, type Trilha } from "../content";
+import { ContactDialog } from "../home/contact-dialog";
 import { trilhaVisuals } from "../home/home-content";
 import { buttonStyles, Magis, SparkleIcon } from "../home/ui";
 import { ParallaxScene, SmoothAnchor } from "./parallax-scene";
@@ -228,8 +229,8 @@ export function TrilhaHero({ trilha, position, totals }: { trilha: Trilha; posit
             Ver os {totals.courses} cursos
             <ArrowDown className="size-[18px] transition-transform duration-300 group-hover:translate-y-0.5" />
           </SmoothAnchor>
-          <a
-            href={links.signUp}
+          <ContactDialog
+            interest={`Trilha ${trilha.title}`}
             className={cn(
               buttonStyles.base,
               "w-full tablet:w-auto",
@@ -238,8 +239,8 @@ export function TrilhaHero({ trilha, position, totals }: { trilha: Trilha; posit
                 : buttonStyles.ghostWhite,
             )}
           >
-            Teste por 14 dias grátis
-          </a>
+            Leve para sua rede
+          </ContactDialog>
         </div>
       </div>
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { links, subscriptionBenefits } from "../content";
 import { ContactDialog } from "./contact-dialog";
-import { buttonStyles, ButtonArrow, Magis, Mark, SectionHeading, SparkleIcon } from "./ui";
+import { buttonStyles, ButtonArrow, Magis, Mark, SectionHeading, SparkleIcon, WhatsAppIcon } from "./ui";
 
 const networkBenefits = [
   "Acesso para professores, coordenadores e gestores da rede",
@@ -108,27 +108,16 @@ export function PlanosSection() {
               ))}
             </ul>
             <div className="mt-auto pt-10">
-              <p className="flex flex-wrap items-center gap-3">
-                <span className="text-[15px] font-semibold tracking-[0.08em] text-mg-muted uppercase">Um ano por</span>
-                <span className="rounded-full bg-mg-mint px-3 py-1 text-[13px] font-bold text-mg-ink">
-                  Cada trilha por menos de R$ 200
-                </span>
-              </p>
-              <p className="mt-2 flex items-baseline gap-2 font-bold leading-none text-mg-ink">
-                <span className="text-[24px]">10x</span>
-                <span className="text-[22px]">R$</span>
-                <span className="text-[56px] tracking-[-0.03em]">99,70</span>
-              </p>
-              <a href={links.subscribe} className={cn(buttonStyles.base, buttonStyles.primary, "mt-7 w-full py-[17px] text-[17px]")}>
-                Assine agora
-                <ButtonArrow />
+              <a
+                href={links.subscribe}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonStyles.base, buttonStyles.primary, "w-full py-[17px] text-[17px]")}
+              >
+                <WhatsAppIcon className="size-[22px]" />
+                Falar no WhatsApp
               </a>
-              <p className="mt-4 text-center text-[14px] text-mg-muted">
-                7 dias de garantia total ·{" "}
-                <a href={links.signUp} className="font-semibold text-mg-purple underline-offset-4 hover:underline">
-                  ou teste 14 dias grátis
-                </a>
-              </p>
+              <p className="mt-4 text-center text-[14px] text-mg-muted">7 dias de garantia total</p>
             </div>
           </div>
         </div>

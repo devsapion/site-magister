@@ -2,7 +2,7 @@ import { Clock } from "lucide-react";
 import { withBasePathInHtml } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { formatPostDate, getRelatedPosts, type BlogPost } from "@/lib/magister/blog";
-import { links } from "../content";
+import { ContactDialog } from "../home/contact-dialog";
 import { SiteShell } from "../home/site-shell";
 import { buttonStyles, ButtonArrow, Magis, SparkleIcon } from "../home/ui";
 import { AuthorAvatar, BlogHeader, CategoryPill, PostCard, PostCover } from "./blog-ui";
@@ -20,10 +20,10 @@ function SidebarCta() {
       <p className="mt-3 text-[14px] leading-[1.55] text-white/85">
         Trilhas personalizadas com IA, gamificação e certificado válido em todo o Brasil.
       </p>
-      <a href={links.signUp} className={cn(buttonStyles.base, buttonStyles.white, "mt-6 w-full px-5 py-3 text-[15px]")}>
-        Teste por 14 dias grátis
+      <ContactDialog className={cn(buttonStyles.base, buttonStyles.white, "mt-6 w-full px-5 py-3 text-[15px]")}>
+        Leve para sua rede
         <ButtonArrow />
-      </a>
+      </ContactDialog>
       <Magis pose="piscando" sizes="140px" className="mg-bob -mb-10 ml-auto block w-[130px]" />
     </div>
   );

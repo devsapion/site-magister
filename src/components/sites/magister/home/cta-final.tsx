@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { links } from "../content";
 import { ContactDialog } from "./contact-dialog";
+import { homeLinks } from "./home-content";
 import { buttonStyles, ButtonArrow, Magis, SparkleIcon } from "./ui";
 
 /** Closing banner: Magis peeks over the top edge of the purple card. */
@@ -32,9 +33,12 @@ export function CtaFinal() {
               Leve para sua escola ou órgão
               <ButtonArrow />
             </ContactDialog>
-            <a href={links.signUp} className={cn(buttonStyles.base, buttonStyles.ghostWhite, "w-full tablet:w-auto")}>
-              Teste por 14 dias grátis
-            </a>
+            <Link
+              href={homeLinks.contato}
+              className={cn(buttonStyles.base, buttonStyles.ghostWhite, "w-full tablet:w-auto")}
+            >
+              Fale com a nossa equipe
+            </Link>
           </div>
         </div>
       </div>

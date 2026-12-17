@@ -1,6 +1,6 @@
 import { getCatalogTotals } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
-import { links, trilhas } from "../content";
+import { trilhas } from "../content";
 import { ContactDialog } from "./contact-dialog";
 import { appScreens, platformNumbers } from "./home-content";
 import { buttonStyles, ButtonArrow, Magis, Mark, Marquee, PhoneFrame, SparkleIcon, StoreBadges } from "./ui";
@@ -88,13 +88,13 @@ export function Hero() {
           <div
             className="mg-rise mt-8 flex w-full flex-col items-center justify-center gap-3 tablet:w-auto tablet:flex-row [animation-delay:300ms]"
           >
-            <a href={links.signUp} className={cn(buttonStyles.base, buttonStyles.primary, "w-full tablet:w-auto")}>
-              Teste por 14 dias grátis
-              <ButtonArrow />
-            </a>
-            <ContactDialog className={cn(buttonStyles.base, buttonStyles.outline, "w-full tablet:w-auto")}>
+            <ContactDialog className={cn(buttonStyles.base, buttonStyles.primary, "w-full tablet:w-auto")}>
               Leve para sua rede
+              <ButtonArrow />
             </ContactDialog>
+            <a href="#governo" className={cn(buttonStyles.base, buttonStyles.outline, "w-full tablet:w-auto")}>
+              Quero saber mais
+            </a>
           </div>
           <div className="mg-rise mt-7 flex flex-col items-center gap-3 [animation-delay:400ms]">
             <StoreBadges imageClassName="h-[40px]" />

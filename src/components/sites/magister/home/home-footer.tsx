@@ -5,13 +5,13 @@ import { trilhas } from "../content";
 import { HOME, homeLinks, logos } from "./home-content";
 import { InstagramIcon, StoreBadges, TikTokIcon, YouTubeIcon } from "./ui";
 
-const columns = [
+const columns: { title: string; links: { label: string; href: string; newTab?: boolean }[] }[] = [
   {
     title: "Plataforma",
     links: [
       { label: "Diferenciais", href: homeLinks.diferenciais },
       { label: "Time de especialistas", href: homeLinks.especialistas },
-      { label: "Sou aluno", href: homeLinks.login },
+      { label: "Sou aluno", href: homeLinks.login, newTab: true },
     ],
   },
   {
@@ -71,7 +71,11 @@ export function HomeFooter() {
             <ul className="mt-4 flex flex-col gap-3">
               {column.links.map((item) => (
                 <li key={item.label}>
-                  <a href={withBasePath(item.href)} className={link}>
+                  <a
+                    href={withBasePath(item.href)}
+                    className={link}
+                    {...(item.newTab && { target: "_blank", rel: "noopener noreferrer" })}
+                  >
                     {item.label}
                   </a>
                 </li>

@@ -4,6 +4,7 @@ import { Check, ChevronDown, Download } from "lucide-react";
 import { useState, type ReactNode, type SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 import type { FreeMaterial } from "@/lib/magister/materials";
+import { LeadEmailHandoff, LeadError, LeadSent } from "../home/lead-result";
 import { buttonStyles, inputClass } from "../home/ui";
 import { leadEndpoints, leadMessages, useLeadForm } from "../home/use-lead-form";
 
@@ -49,9 +50,12 @@ export function FormCard({ title, description, children }: { title: string; desc
 const submitClass = cn(buttonStyles.base, buttonStyles.mint, "mt-2 w-full py-[16px] disabled:opacity-70");
 
 export function MaterialForm({ material }: { material: FreeMaterial }) {
-  const { status, onSubmit } = useLeadForm(leadEndpoints.contact, `material-gratuito:${material.slug}`);
+  const { status, onSubmit } = useLeadForm(leadEndpoints.contact, `material-gratuito:${material.slug}`, {
+    subject: `Download de material: ${material.title}`,
+  });
   const [institution, setInstitution] = useState<"sim" | "nao" | null>(null);
-  const unlocked = status === "sent" || status === "unconfigured";
+  // A failure on our side does not hold back a file the visitor can already download.
+  const unlocked = status === "sent" || status === "unconfigured" || (status === "error" && !!material.fileUrl);
 
   if (unlocked) {
     return (
@@ -131,21 +135,20 @@ export function MaterialForm({ material }: { material: FreeMaterial }) {
 }
 
 export function ContactForm() {
-  const { status, onSubmit } = useLeadForm(leadEndpoints.contact, "pagina-contato");
+  const { status, draft, onSubmit } = useLeadForm(leadEndpoints.contact, "pagina-contato", {
+    subject: "Contato pelo site",
+    emailFallback: true,
+  });
 
   if (status === "sent") {
     return (
-      <div className="mg-swap-in flex flex-col items-start gap-4">
-        <span className="grid size-12 place-items-center rounded-full bg-mg-mint text-mg-ink">
-          <Check className="size-6" strokeWidth={3} />
-        </span>
-        <p className="text-[20px] font-bold">Mensagem enviada!</p>
-        <p className="text-[15px] leading-[1.6] text-white/80">
-          Um consultor da Sapion Magister vai entrar em contato com você em breve.
-        </p>
-      </div>
+      <LeadSent
+        title="Mensagem enviada!"
+        description="Um consultor da Sapion Magister vai entrar em contato com você em breve."
+      />
     );
   }
+  if (status === "email" && draft) return <LeadEmailHandoff draft={draft} />;
 
   return (
     <form onSubmit={onSubmit} className="grid gap-3 tablet:grid-cols-2">
@@ -178,11 +181,7 @@ export function ContactForm() {
       <button type="submit" disabled={status === "sending"} className={cn(submitClass, "tablet:col-span-2")}>
         {status === "sending" ? "Enviando…" : "Solicitar contato"}
       </button>
-      {(status === "error" || status === "unconfigured") && (
-        <p role="status" className="text-[14px] text-white/85 tablet:col-span-2">
-          {leadMessages[status]}
-        </p>
-      )}
+      {status === "error" && <LeadError draft={draft} className="text-white/85 tablet:col-span-2" />}
     </form>
   );
 }
