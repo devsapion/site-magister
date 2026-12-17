@@ -25,14 +25,14 @@ const materials: FreeMaterial[] = [
     kind: "Catálogo",
     title: "Apresentação institucional e catálogo de cursos",
     description:
-      "Conheça as 5 trilhas, os 31 cursos e os 156 módulos da Sapion Magister, com os consultores e o conteúdo de cada curso.",
+      "Conheça todas as trilhas, os cursos e os módulos da Sapion Magister, com os consultores e o conteúdo de cada curso.",
     date: "2026-10-24",
     category: "plataforma",
     pose: "ideia",
     highlights: [
-      "As 5 trilhas de aprendizagem e os 31 cursos do catálogo, módulo a módulo;",
+      "As trilhas de aprendizagem e todos os cursos do catálogo, módulo a módulo;",
       "Videoaulas, e-books, atividades práticas e conteúdos extras de cada curso;",
-      "Os 40 consultores especialistas que assinam os cursos;",
+      "Os consultores especialistas que assinam os cursos;",
       "Magister Labs, Magister Club e a gamificação da plataforma.",
     ],
     fileUrl: "https://appmagister.com.br/catalogo",

@@ -1,14 +1,11 @@
 import { withBasePath } from "@/lib/base-path";
-import { getCatalogTotals } from "@/lib/magister/courses";
-import { trilhas, type Trilha } from "../content";
-import { trilhaVisuals } from "./home-content";
+import { getTrilhas, type Trilha } from "@/lib/magister/courses";
+import { getTrilhaVisual } from "./home-content";
 import { ArrowIcon, Mark, SectionHeading, TrilhaBadge } from "./ui";
 
 /** Card linking to a track page (home track list and "Outras trilhas" on the track pages). */
 export function TrilhaCard({ trilha }: { trilha: Trilha }) {
-  const visual = trilhaVisuals[trilha.slug];
-  const totals = getCatalogTotals(trilha.slug);
-  const position = trilhas.indexOf(trilha) + 1;
+  const visual = getTrilhaVisual(trilha.slug);
   return (
     <a
       href={withBasePath(trilha.href)}
@@ -20,14 +17,14 @@ export function TrilhaCard({ trilha }: { trilha: Trilha }) {
         className="relative grid size-[88px] place-items-center rounded-full shadow-[0_14px_30px_-14px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-6"
       />
       <h3 className="mt-5 text-[22px] font-bold leading-tight" style={{ color: visual.color }}>
-        {position} – {trilha.title}
+        {trilha.position} – {trilha.title}
       </h3>
       <p className="mt-2 flex-1 text-[15px] leading-[1.55] text-mg-muted">{trilha.description}</p>
       <span
         className="mt-5 rounded-full px-3 py-1.5 text-[13px] font-semibold"
         style={{ backgroundColor: visual.tint, color: visual.color }}
       >
-        {totals.courses} cursos · {totals.modules} módulos
+        {trilha.totals.courses} cursos · {trilha.totals.modules} módulos
       </span>
       <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-mg-purple">
         Conhecer cursos
@@ -37,7 +34,8 @@ export function TrilhaCard({ trilha }: { trilha: Trilha }) {
   );
 }
 
-export function TrilhasSection() {
+export async function TrilhasSection() {
+  const trilhas = await getTrilhas();
   return (
     <section id="trilhas" className="relative scroll-mt-24 bg-white py-20 desktop:py-28">
       <div className="mx-auto max-w-[1240px] px-5">

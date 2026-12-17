@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { useBlogSearch } from "../blog/use-blog-search";
 import { BarsIcon, CloseIcon } from "../icons";
 import { ContactDialog } from "./contact-dialog";
-import { homeLinks, logos, navItems, type HeaderLink } from "./home-content";
+import { homeLinks, logos, type HeaderLink } from "./home-content";
 import { ButtonArrow } from "./ui";
 
 function SearchField({
@@ -50,15 +50,15 @@ function SearchField({
 /**
  * Floating pill header in brand-purple glass. It stays fixed over the page; once the
  * visitor scrolls, the glass gets a little denser so it reads over any section.
- * The blog passes its own links (with a categories dropdown), turns on the search field and
+ * `links` is the menu: the shell passes the tracks, the blog its own links (with a categories dropdown), turns on the search field and
  * drops the "Solicitar proposta" call to action.
  */
 export function GlassHeader({
-  links = navItems,
+  links,
   search = false,
   cta = true,
 }: {
-  links?: HeaderLink[];
+  links: HeaderLink[];
   search?: boolean;
   cta?: boolean;
 }) {

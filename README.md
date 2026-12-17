@@ -58,6 +58,7 @@ Crie um `.env.local` na raiz quando precisar delas:
 
 | Variável                          | Uso                                                                       |
 | --------------------------------- | ------------------------------------------------------------------------- |
+| `MAGISTER_API_URL`                | Plataforma de onde vem o catálogo. Padrão: `https://appmagister.com.br`; para usar a plataforma local, `http://localhost` |
 | `NEXT_PUBLIC_SITE_URL`            | Origem pública do site, usada nas URLs de Open Graph                      |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT`    | Endpoint que recebe as solicitações de proposta, os contatos e os downloads de materiais (POST JSON) e os entrega em comercial@sapion.com.br |
 | `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` | Endpoint que recebe as inscrições na newsletter (POST JSON)               |
@@ -82,10 +83,23 @@ Os endpoints são cadastrados com os mesmos nomes em **Settings → Secrets and 
 
 ## Conteúdo
 
-O catálogo de cursos e os posts do blog ficam em JSON dentro de `src/lib/magister/` e são atualizados pelos scripts em `scripts/`:
+### Catálogo: trilhas, cursos, aulas e professores
 
-- `scripts/sync_catalog.py`: sincroniza o catálogo de cursos da plataforma
-- `scripts/sync_wp_blog.py`: importa os posts do blog WordPress
+Vem da API pública da plataforma, `GET https://appmagister.com.br/api/public/catalog` (controller `PublicCatalogApi`), sem cópia neste repositório. O que for publicado, editado ou ocultado na plataforma aparece aqui sozinho:
+
+- **GitHub Pages**: na próxima publicação. O workflow roda a cada push na `main` e a cada seis horas; para não esperar, use **Actions → Deploy to GitHub Pages → Run workflow**.
+- **Servidor (Docker, `next start`)**: em até uma hora, sem novo build.
+
+Se a plataforma estiver fora do ar, o build falha e o site publicado continua como estava.
+
+Ficam neste repositório só os complementos visuais e editoriais:
+
+- `trilhaVisuals`, em `home-content.ts`: cores, ícone e pose da Magis de cada trilha. Trilha nova na plataforma entra com o roxo da marca até ganhar os seus.
+- `src/lib/magister/courses.ts`: limites de caracteres da descrição dos cursos (`DESCRIPTION_LIMIT`) e da biografia abaixo do nome do professor (`BIO_LIMIT`).
+
+### Blog
+
+Os posts ficam em `src/lib/magister/blog-posts.json`, atualizado por `scripts/sync_wp_blog.py`, que importa os posts do WordPress.
 
 ## Estrutura
 
@@ -95,7 +109,7 @@ src/
   components/
     ui/                   # primitivos shadcn/ui
     sites/magister/       # componentes do site (home, trilhas, blog)
-  lib/magister/           # catálogo, posts e materiais
+  lib/magister/           # cliente da API do catálogo, posts e materiais
 public/
   sites/magister/         # imagens, fontes e demais assets
 scripts/                  # scripts de sincronização de conteúdo

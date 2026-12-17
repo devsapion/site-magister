@@ -153,7 +153,11 @@ export function Magis({
   );
 }
 
-/** CSS marquee: renders the items twice and slides the track by half its width. */
+/**
+ * CSS marquee: renders the items twice and slides the track by half its width. The second copy is
+ * inert; items that can be clicked come as a function instead, which must keep the controls of the
+ * copy out of the tab order.
+ */
 export function Marquee({
   children,
   label,
@@ -162,13 +166,14 @@ export function Marquee({
   className,
   trackClassName,
 }: {
-  children: ReactNode;
+  children: ReactNode | ((isCopy: boolean) => ReactNode);
   label: string;
   durationS?: number;
   reverse?: boolean;
   className?: string;
   trackClassName?: string;
 }) {
+  const isInteractive = typeof children === "function";
   return (
     <div
       className={cn("mg-marquee overflow-hidden", reverse && "mg-marquee-reverse", className)}
@@ -177,9 +182,9 @@ export function Marquee({
       style={{ "--mg-marquee-duration": `${durationS}s` } as CSSProperties}
     >
       <div className={cn("mg-marquee-track flex w-max", trackClassName)}>
-        <div className="flex shrink-0">{children}</div>
-        <div className="flex shrink-0" aria-hidden="true" inert>
-          {children}
+        <div className="flex shrink-0">{isInteractive ? children(false) : children}</div>
+        <div className="flex shrink-0" aria-hidden="true" inert={!isInteractive}>
+          {isInteractive ? children(true) : children}
         </div>
       </div>
     </div>

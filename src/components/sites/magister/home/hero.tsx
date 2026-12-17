@@ -1,6 +1,5 @@
-import { getCatalogTotals } from "@/lib/magister/courses";
+import { getCatalogTotals, getTrilhas } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
-import { trilhas } from "../content";
 import { ContactDialog } from "./contact-dialog";
 import { appScreens, platformNumbers } from "./home-content";
 import { buttonStyles, ButtonArrow, Magis, Mark, Marquee, PhoneFrame, SparkleIcon, StoreBadges } from "./ui";
@@ -118,13 +117,14 @@ export function Hero() {
 }
 
 /** Purple band with the platform numbers scrolling by. */
-export function NumbersRibbon() {
-  const totals = getCatalogTotals();
+export async function NumbersRibbon() {
+  const [trilhas, totals] = await Promise.all([getTrilhas(), getCatalogTotals()]);
   const numbers = [
     { value: String(trilhas.length), label: "trilhas de aprendizagem" },
     { value: String(totals.courses), label: "cursos no catálogo" },
     { value: String(totals.modules), label: "módulos" },
     { value: String(totals.videos), label: "videoaulas" },
+    { value: String(totals.consultants), label: "consultores especialistas" },
     ...platformNumbers,
   ];
   return (

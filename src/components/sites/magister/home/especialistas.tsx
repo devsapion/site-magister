@@ -1,7 +1,8 @@
 import { Award, GraduationCap, Lightbulb, Target } from "lucide-react";
-import Image from "next/image";
-import { consultants, pillars, type Consultant, type Pillar } from "./home-content";
-import { Mark, Marquee, SectionHeading } from "./ui";
+import { getConsultants } from "@/lib/magister/courses";
+import { ConsultantCarousel } from "./consultant-carousel";
+import { pillars, type Pillar } from "./home-content";
+import { Mark, SectionHeading } from "./ui";
 
 const pillarIcons: Record<Pillar["icon"], typeof Target> = {
   target: Target,
@@ -10,26 +11,8 @@ const pillarIcons: Record<Pillar["icon"], typeof Target> = {
   award: Award,
 };
 
-function ConsultantCard({ consultant }: { consultant: Consultant }) {
-  return (
-    <figure className="group relative mr-4 h-[300px] w-[224px] shrink-0 overflow-hidden rounded-[26px] bg-mg-purple shadow-[0_20px_40px_-24px_rgba(60,20,140,0.6)] tablet:mr-5 tablet:h-[330px] tablet:w-[246px]">
-      <Image
-        src={consultant.photo}
-        alt={consultant.name}
-        fill
-        sizes="250px"
-        className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(61,11,138,0)_40%,rgba(61,11,138,0.55)_68%,rgba(43,8,100,0.96)_100%)]" />
-      <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <p className="text-[17px] font-bold leading-tight">{consultant.name}</p>
-        <p className="mt-1 text-[13px] leading-snug text-white/80">{consultant.title}</p>
-      </figcaption>
-    </figure>
-  );
-}
-
-export function EspecialistasSection() {
+export async function EspecialistasSection() {
+  const consultants = await getConsultants();
   return (
     <section
       id="especialistas"
@@ -42,7 +25,7 @@ export function EspecialistasSection() {
               Um time de <Mark>especialistas</Mark> a serviço da sua formação
             </>
           }
-          description="40 consultores especialistas — mestres, doutores e referências da educação brasileira — criam cursos para os desafios reais da sala de aula."
+          description={`${consultants.length} consultores especialistas — mestres, doutores e referências da educação brasileira — criam cursos para os desafios reais da sala de aula.`}
         />
 
         {/* Numbered steps on a dashed trail (desktop), each card with its own track color */}
@@ -75,11 +58,7 @@ export function EspecialistasSection() {
       </div>
 
       <div className="mt-16" data-animate="fadeUp">
-        <Marquee label="Consultores especialistas da Sapion Magister" durationS={60}>
-          {consultants.map((consultant) => (
-            <ConsultantCard key={consultant.name} consultant={consultant} />
-          ))}
-        </Marquee>
+        <ConsultantCarousel consultants={consultants} />
       </div>
     </section>
   );
