@@ -1,10 +1,10 @@
 import { BookOpen, Check, CirclePlay, Download, GraduationCap, Layers, PencilRuler, Users } from "lucide-react";
 import Image from "next/image";
-import type { CatalogTotals, Course } from "@/lib/magister/courses";
+import type { CatalogTotals, ConsultantProfile, Course, Trilha } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
-import { ASSETS, certificateLaws, links, trilhas, type Trilha } from "../content";
+import { ASSETS, certificateLaws, links } from "../content";
 import { ContactDialog } from "../home/contact-dialog";
-import { trilhaVisuals } from "../home/home-content";
+import { getTrilhaVisual } from "../home/home-content";
 import { TrilhaCard } from "../home/trilhas";
 import { buttonStyles, ButtonArrow, Magis, Mark, SectionHeading, SparkleIcon } from "../home/ui";
 import { CountUp } from "./count-up";
@@ -20,8 +20,16 @@ const statTiles: { key: keyof CatalogTotals; label: string; Icon: typeof Layers 
 ];
 
 /** White sheet that slides over the hero with the track numbers and its course cards. */
-export function TrilhaCourses({ trilha, courses, totals }: { trilha: Trilha; courses: Course[]; totals: CatalogTotals }) {
-  const visual = trilhaVisuals[trilha.slug];
+export function TrilhaCourses({
+  trilha,
+  courses,
+  profiles,
+}: {
+  trilha: Trilha;
+  courses: Course[];
+  profiles: ConsultantProfile[];
+}) {
+  const visual = getTrilhaVisual(trilha.slug);
   const theme = {
     title: trilha.title,
     icon: visual.icon,
@@ -43,7 +51,7 @@ export function TrilhaCourses({ trilha, courses, totals }: { trilha: Trilha; cou
               Os cursos da trilha <Mark>{trilha.title}</Mark>
             </>
           }
-          description="Cada curso combina videoaulas, e-books, atividades práticas e conteúdos extras, com certificado ao final. Abra a grade para ver os módulos e quem ensina."
+          description="Cada curso combina videoaulas, e-books, atividades práticas e conteúdos extras, com certificado ao final. Abra a grade para ver os módulos, as aulas e quem ensina."
         />
 
         <ul className="mx-auto mt-12 grid max-w-[1080px] grid-cols-2 gap-3 tablet:grid-cols-3 desktop:grid-cols-6">
@@ -61,14 +69,14 @@ export function TrilhaCourses({ trilha, courses, totals }: { trilha: Trilha; cou
                 <Icon className="size-5" strokeWidth={2.2} aria-hidden="true" />
               </span>
               <p className="mt-4 text-[32px] leading-none font-bold tracking-[-0.03em] text-mg-ink">
-                <CountUp value={totals[key]} />
+                <CountUp value={trilha.totals[key]} />
               </p>
               <p className="mt-1.5 text-[14px] text-mg-muted">{label}</p>
             </li>
           ))}
         </ul>
 
-        <CourseGrid courses={courses} theme={theme} />
+        <CourseGrid courses={courses} profiles={profiles} theme={theme} />
 
         <div className="mt-12 flex justify-center" data-animate="fadeUp">
           <a
@@ -88,7 +96,7 @@ export function TrilhaCourses({ trilha, courses, totals }: { trilha: Trilha; cou
 
 /** Every course of the track grants its own certificate: the sample, plus the laws that back it. */
 export function TrilhaCertificado({ trilha, courses }: { trilha: Trilha; courses: number }) {
-  const visual = trilhaVisuals[trilha.slug];
+  const visual = getTrilhaVisual(trilha.slug);
   return (
     <section
       id="certificado"
@@ -173,9 +181,8 @@ export function TrilhaCertificado({ trilha, courses }: { trilha: Trilha; courses
   );
 }
 
-/** The four other tracks, so the visitor can keep exploring. */
-export function OutrasTrilhas({ current }: { current: Trilha }) {
-  const others = trilhas.filter((trilha) => trilha.slug !== current.slug);
+/** The other tracks, so the visitor can keep exploring. */
+export function OutrasTrilhas({ trilhas }: { trilhas: Trilha[] }) {
   return (
     <section className="relative bg-white py-20 desktop:py-28">
       <div className="mx-auto max-w-[1240px] px-5">
@@ -188,7 +195,7 @@ export function OutrasTrilhas({ current }: { current: Trilha }) {
           description="Uma assinatura dá acesso a todas as trilhas. Monte a sua jornada de formação do seu jeito."
         />
         <ul className="-mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] desktop:mx-0 desktop:grid desktop:grid-cols-4 desktop:overflow-visible desktop:px-0 desktop:pb-0">
-          {others.map((trilha, i) => (
+          {trilhas.map((trilha, i) => (
             <li
               key={trilha.slug}
               className="w-[78%] max-w-[300px] shrink-0 snap-center tablet:w-[280px] desktop:w-auto desktop:max-w-none"

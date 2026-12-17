@@ -1,9 +1,12 @@
-# Publishes the site as a static export on GitHub Pages on every push to main.
+# Publishes the site as a static export on GitHub Pages on every push to main, and every six hours
+# to pick up what changed in the platform's catalog (tracks, courses, lessons and teachers).
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -39,6 +42,9 @@ jobs:
           # "/site-magister" on github.io; empty once a custom domain is set.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Platform the catalog comes from; empty means https://appmagister.com.br. If it is down, the
+          # build fails and the published site stays as it is.
+          MAGISTER_API_URL: ${{ vars.MAGISTER_API_URL }}
           # Repository variables (Settings > Secrets and variables > Actions > Variables). The contact
           # endpoint is the Google Apps Script in scripts/lead-inbox; without it, proposals open a
           # ready-to-send e-mail in the visitor's mail app.

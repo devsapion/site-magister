@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { magisterApiUrl } from "./src/lib/magister/api-url";
 
 // STATIC_EXPORT=true builds plain HTML/CSS/JS into `out/` for static hosting (GitHub Pages, see
 // .github/workflows/deploy-pages.yml): no Node server and no image optimizer. Every other build
@@ -16,8 +17,14 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   images: {
     ...(staticExport && { loader: "custom", loaderFile: "./src/lib/image-loader.ts" }),
-    // Thumbnails of the YouTube video testimonials on the home.
-    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+    remotePatterns: [
+      // Thumbnails of the YouTube video testimonials on the home.
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
+      // Course covers and consultant photos served by the platform.
+      new URL("/api/public/catalog/**", magisterApiUrl),
+    ],
+    // The optimizer refuses private addresses, which is where a platform running on this machine is.
+    dangerouslyAllowLocalIP: ["localhost", "127.0.0.1"].includes(magisterApiUrl.hostname),
   },
 };
 

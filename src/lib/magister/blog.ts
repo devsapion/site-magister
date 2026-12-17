@@ -1,4 +1,4 @@
-import { trilhas, type TrilhaSlug } from "@/components/sites/magister/content";
+import type { TrilhaVisualSlug } from "@/components/sites/magister/home/home-content";
 import postsData from "./blog-posts.json";
 
 export type BlogCategorySlug = "inovacao" | "infancia" | "skills" | "inclusao" | "gestao" | "plataforma";
@@ -7,22 +7,44 @@ export interface BlogCategory {
   slug: BlogCategorySlug;
   name: string;
   description: string;
-  /** Learning track the category mirrors (all but "plataforma"). */
-  trilha?: TrilhaSlug;
+  /** Learning track whose colors and icon the category uses (all but "plataforma"). */
+  trilha?: TrilhaVisualSlug;
 }
-
-const trilhaCategory = (slug: BlogCategorySlug, trilha: TrilhaSlug): BlogCategory => {
-  const track = trilhas.find((t) => t.slug === trilha);
-  return { slug, trilha, name: track?.title ?? slug, description: track?.description ?? "" };
-};
 
 /** One category per learning track, plus platform news. */
 export const blogCategories: BlogCategory[] = [
-  trilhaCategory("inovacao", "trilha-inovacao"),
-  trilhaCategory("infancia", "trilha-infancia"),
-  trilhaCategory("skills", "trilha-skills"),
-  trilhaCategory("inclusao", "trilha-inclusao"),
-  trilhaCategory("gestao", "trilha-gestao"),
+  {
+    slug: "inovacao",
+    trilha: "trilha-inovacao",
+    name: "Inovação",
+    description:
+      "Acesse tudo sobre metodologias ativas de aprendizagem, ferramentas digitais e os segredos da Nova Educação",
+  },
+  {
+    slug: "infancia",
+    trilha: "trilha-infancia",
+    name: "Infância",
+    description: "Aprenda tudo sobre o universo da criança em seus primeiros ciclos de aprendizagem",
+  },
+  {
+    slug: "skills",
+    trilha: "trilha-skills",
+    name: "Skills",
+    description: "Desenvolva suas competências técnicas e emocionais para brilhar na Nova Educação",
+  },
+  {
+    slug: "inclusao",
+    trilha: "trilha-inclusao",
+    name: "Inclusão",
+    description: "Torne-se um professor preparado para a educação especial e inclusiva",
+  },
+  {
+    slug: "gestao",
+    trilha: "trilha-gestao",
+    name: "Gestão",
+    description:
+      "Aprofunde suas habilidades e competências sobre liderança e gestão educacional. Prepare-se para o próximo nível!",
+  },
   {
     slug: "plataforma",
     name: "Plataforma",

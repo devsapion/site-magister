@@ -1,6 +1,7 @@
-import { links, trilhas, type TrilhaSlug } from "../content";
+import type { Trilha } from "@/lib/magister/courses";
+import { links } from "../content";
 
-/** Assets of the redesigned home (app screenshots, mascot, consultants, new logo). */
+/** Assets of the redesigned home (app screenshots, mascot, new logo). */
 export const HOME = "/sites/magister/home";
 
 export const homeLinks = {
@@ -31,7 +32,8 @@ export interface HeaderLink {
   children?: { label: string; href: string; description?: string }[];
 }
 
-export const navItems: HeaderLink[] = [
+/** Header links of the institutional pages; the tracks are the ones live on the platform. */
+export const homeNavItems = (trilhas: Trilha[]): HeaderLink[] => [
   {
     label: "Trilhas",
     href: links.trilhas,
@@ -77,10 +79,7 @@ export const magis = {
 export type MagisPose = keyof typeof magis;
 
 /** Platform numbers that are not counted from the course catalog (see `getCatalogTotals`). */
-export const platformNumbers = [
-  { value: "40", label: "consultores especialistas" },
-  { value: "25", label: "ferramentas de IA no Labs" },
-];
+export const platformNumbers = [{ value: "25", label: "ferramentas de IA no Labs" }];
 
 export interface TrilhaVisual {
   icon: string;
@@ -96,7 +95,15 @@ export interface TrilhaVisual {
   pose: MagisPose;
 }
 
-export const trilhaVisuals: Record<TrilhaSlug, TrilhaVisual> = {
+/** Tracks with their own visual identity on the site. */
+export type TrilhaVisualSlug =
+  | "trilha-inovacao"
+  | "trilha-infancia"
+  | "trilha-skills"
+  | "trilha-inclusao"
+  | "trilha-gestao";
+
+export const trilhaVisuals: Record<TrilhaVisualSlug, TrilhaVisual> = {
   "trilha-inovacao": {
     icon: `${HOME}/trilhas/inovacao.svg`,
     gradient: "radial-gradient(85% 95% at 50% 42%, #ffa651 0%, #ff922b 55%, #e8590c 135%)",
@@ -139,6 +146,20 @@ export const trilhaVisuals: Record<TrilhaSlug, TrilhaVisual> = {
   },
 };
 
+/** Brand purple, for a track created on the platform that has no identity here yet. */
+const defaultTrilhaVisual: TrilhaVisual = {
+  icon: `${HOME}/logo-mark-white.svg`,
+  gradient: "radial-gradient(85% 95% at 50% 42%, #b07cff 0%, #8443ea 55%, #5b1fc4 135%)",
+  color: "#7433d9",
+  tint: "#f3edff",
+  onGradient: "light",
+  pose: "espiando",
+};
+
+export function getTrilhaVisual(slug: string): TrilhaVisual {
+  return slug in trilhaVisuals ? trilhaVisuals[slug as TrilhaVisualSlug] : defaultTrilhaVisual;
+}
+
 export interface Pillar {
   title: string;
   text: string;
@@ -173,38 +194,6 @@ export const pillars: Pillar[] = [
     icon: "award",
     gradient: "linear-gradient(140deg,#58acf3,#1971c2)",
   },
-];
-
-export interface Consultant {
-  name: string;
-  title: string;
-  photo: string;
-}
-
-const consultant = (slug: string, name: string, title: string): Consultant => ({
-  name,
-  title,
-  photo: `${HOME}/consultores/${slug}.webp`,
-});
-
-/** A selection of the 40 consultants listed in the platform catalog. */
-export const consultants: Consultant[] = [
-  consultant("israel-boniek", "Israel Boniek", "Doutor em Educação"),
-  consultant("michelle-jordao", "Michelle Jordão", "Pós-doutoranda e doutora em Educação"),
-  consultant("thiago-gusmao", "Thiago Gusmão", "Neurologista da infância e adolescência"),
-  consultant("douglas-farias", "Douglas Farias", "Secretário de Educação de Coreaú (CE)"),
-  consultant("vanessa-martins", "Vanessa Martins", "Mestra em Linguística"),
-  consultant("gustavo-arns", "Gustavo Arns", "Mestre em Estudos da Felicidade"),
-  consultant("flavia-regiane", "Flávia Regiane", "Psicóloga e Analista do Comportamento"),
-  consultant("jose-motta", "José Motta", "Mestre em Tecnologias Emergentes na Educação"),
-  consultant("marta-alves", "Marta Alves da Cruz", "Doutora e Mestra em Educação"),
-  consultant("debora-resende", "Débora Resende Maranhão", "Especialista em Estatísticas Educacionais"),
-  consultant("william-borghetti", "William Borghetti", "Especialista em Neurocomunicação"),
-  consultant("rosemari-probst", "Rosemari Probst", "Mestre em Educação"),
-  consultant("adriana-sperandio", "Adriana Sperandio", "Mestre em Educação"),
-  consultant("rayner-raulino", "Rayner Raulino", "Doutor e Mestre em Educação (UFES)"),
-  consultant("professor-ph", "Professor PH", "Mestre em Educação Tecnológica"),
-  consultant("analice-torezani", "Analice Torezani", "Mestre em Matemática (UFES)"),
 ];
 
 export type Audience = "professores" | "gestores" | "redes";

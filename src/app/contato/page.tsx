@@ -5,6 +5,7 @@ import { blogMetadata } from "@/components/sites/magister/blog/metadata";
 import { appScreens } from "@/components/sites/magister/home/home-content";
 import { SiteShell } from "@/components/sites/magister/home/site-shell";
 import { Magis, Mark, PhoneFrame, SparkleIcon } from "@/components/sites/magister/home/ui";
+import { getCatalogTotals, getTrilhas } from "@/lib/magister/courses";
 
 export const metadata = blogMetadata({
   title: "Contato",
@@ -14,7 +15,6 @@ export const metadata = blogMetadata({
 });
 
 const reasons = [
-  "5 trilhas de aprendizagem e 31 cursos criados por 40 consultores especialistas;",
   "Análise de perfil com IA e cursos personalizados para cada professor;",
   "25 ferramentas de inteligência artificial no Magister Labs;",
   "Gamificação e comunidade no Magister Club para engajar a rede;",
@@ -22,7 +22,10 @@ const reasons = [
   "Cursos 100% online, no computador ou no aplicativo.",
 ];
 
-export default function Page() {
+export default async function Page() {
+  const [trilhas, totals] = await Promise.all([getTrilhas(), getCatalogTotals()]);
+  const catalogReason = `${trilhas.length} trilhas de aprendizagem e ${totals.courses} cursos criados por ${totals.consultants} consultores especialistas;`;
+
   return (
     <SiteShell header={<BlogHeader />}>
       <LeadLanding
@@ -63,7 +66,7 @@ export default function Page() {
           </FormCard>
         }
       >
-        <HighlightsSection title="Por que escolher a Sapion Magister?" items={reasons} />
+        <HighlightsSection title="Por que escolher a Sapion Magister?" items={[catalogReason, ...reasons]} />
       </LeadLanding>
     </SiteShell>
   );

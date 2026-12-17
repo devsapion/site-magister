@@ -288,7 +288,8 @@
   animation-direction: reverse;
 }
 .mg-marquee:hover .mg-marquee-track,
-.mg-marquee:focus-within .mg-marquee-track {
+.mg-marquee:has(:focus-visible) .mg-marquee-track,
+.mg-marquee-paused .mg-marquee-track {
   animation-play-state: paused;
 }
 

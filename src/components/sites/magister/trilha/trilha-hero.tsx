@@ -1,11 +1,11 @@
 import { ArrowDown, ChevronRight } from "lucide-react";
 import type { CSSProperties } from "react";
-import type { CatalogTotals } from "@/lib/magister/courses";
+import type { Trilha } from "@/lib/magister/courses";
 import { withBasePath } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
-import { links, type Trilha } from "../content";
+import { links } from "../content";
 import { ContactDialog } from "../home/contact-dialog";
-import { trilhaVisuals } from "../home/home-content";
+import { getTrilhaVisual } from "../home/home-content";
 import { buttonStyles, Magis, SparkleIcon } from "../home/ui";
 import { ParallaxScene, SmoothAnchor } from "./parallax-scene";
 
@@ -68,8 +68,9 @@ function TrailArt() {
  * First screen of a track page: the track gradient with its trail, a giant title that rises
  * letter by letter and layers that move at different speeds while the course list slides over.
  */
-export function TrilhaHero({ trilha, position, totals }: { trilha: Trilha; position: number; totals: CatalogTotals }) {
-  const visual = trilhaVisuals[trilha.slug];
+export function TrilhaHero({ trilha, trilhaCount }: { trilha: Trilha; trilhaCount: number }) {
+  const { position, totals } = trilha;
+  const visual = getTrilhaVisual(trilha.slug);
   const dark = visual.onGradient === "dark";
   const iconMask = `url(${withBasePath(visual.icon)}) center / contain no-repeat`;
 
@@ -175,7 +176,7 @@ export function TrilhaHero({ trilha, position, totals }: { trilha: Trilha; posit
             dark ? "text-mg-ink/70" : "text-white/85",
           )}
         >
-          Trilha {position} de 5
+          Trilha {position} de {trilhaCount}
         </p>
         <h1
           aria-label={trilha.title}

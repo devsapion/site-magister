@@ -1,13 +1,15 @@
 "use client";
 
 import { Dialog } from "@base-ui/react/dialog";
-import { BookOpen, CirclePlay, Compass, PencilRuler, X } from "lucide-react";
+import { BookOpen, CirclePlay, Compass, PencilRuler, Plus, X } from "lucide-react";
 import Image from "next/image";
-import type { RefObject } from "react";
+import { useRef, useState, type MouseEvent, type RefObject } from "react";
 import { usePageScrollLock } from "@/hooks/use-page-scroll-lock";
-import type { Course, CourseStats } from "@/lib/magister/courses";
+import type { Consultant, ConsultantCourse, ConsultantProfile, Course, CourseStats } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
+import { ConsultantDialog } from "../home/consultant-dialog";
 import { TrilhaBadge } from "../home/ui";
+import { CourseModules } from "./course-modules";
 
 export interface TrilhaTheme {
   title: string;
@@ -56,23 +58,61 @@ export function StatBadges({
   );
 }
 
+/** Photo of a consultant, or their initials while the platform has none. */
+export function ConsultantPhoto({
+  consultant,
+  size,
+  className,
+}: {
+  consultant: Consultant;
+  size: number;
+  className?: string;
+}) {
+  if (consultant.photo) {
+    return (
+      <Image
+        src={consultant.photo}
+        alt=""
+        width={size}
+        height={size}
+        className={cn("shrink-0 bg-mg-lilac object-cover object-[50%_20%]", className)}
+      />
+    );
+  }
+  const names = consultant.name.split(" ");
+  const initials = [names[0], names.length > 1 ? names[names.length - 1] : ""].map((name) => name.charAt(0)).join("");
+  return (
+    <span
+      className={cn("grid shrink-0 place-items-center bg-mg-purple font-bold text-white", className)}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  );
+}
+
 /**
- * "Grade e professores" of a course: the modules in study order, the content counts and the
- * consultants who teach it. Informative only: no calls to action, just the close button.
+ * "Grade e professores" of a course: modules and lessons in study order, the content counts and the
+ * consultants who teach it, each opening their profile on top. Informative only: no calls to action.
  */
 export function CourseDialog({
   courses,
+  profiles,
   index,
   open,
   theme,
+  onIndexChange,
   onOpenChange,
   onClosed,
   returnFocus,
 }: {
   courses: Course[];
+  /** Everyone who teaches one of the courses. */
+  profiles: ConsultantProfile[];
   index: number | null;
   open: boolean;
   theme: TrilhaTheme;
+  onIndexChange: (index: number) => void;
   onOpenChange: (open: boolean) => void;
   /** Called once the closing animation ends. */
   onClosed: () => void;
@@ -80,7 +120,30 @@ export function CourseDialog({
   returnFocus: RefObject<HTMLElement | null>;
 }) {
   const course = index === null ? null : courses[index];
+  const [profile, setProfile] = useState<ConsultantProfile | null>(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileOpenerRef = useRef<HTMLElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
   usePageScrollLock(open);
+
+  const openProfile = (person: Consultant, opener: HTMLElement) => {
+    profileOpenerRef.current = opener;
+    setProfile(profiles.find(({ id }) => id === person.id) ?? null);
+    setProfileOpen(true);
+  };
+
+  /** A course of this track is already on the page: show it here instead of following the link. */
+  const showCourse = (event: MouseEvent, { id }: ConsultantCourse) => {
+    const next = courses.findIndex((item) => item.id === id);
+    if (next === -1 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    if (next !== index) {
+      // The teacher's button goes away with the previous course.
+      profileOpenerRef.current = closeRef.current;
+      onIndexChange(next);
+    }
+    setProfileOpen(false);
+  };
 
   return (
     <Dialog.Root
@@ -98,13 +161,18 @@ export function CourseDialog({
               finalFocus={returnFocus}
               className="relative m-auto flex max-h-full w-full max-w-[1040px] flex-col overflow-hidden rounded-[30px] bg-white font-lexend text-mg-ink shadow-[0_50px_100px_-40px_rgba(26,11,69,0.75)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-[ending-style]:translate-y-4 data-[ending-style]:opacity-0 data-[starting-style]:translate-y-8 data-[starting-style]:scale-[0.97] data-[starting-style]:opacity-0 tablet:rounded-[36px]">
               <Dialog.Close
+                ref={closeRef}
                 aria-label="Fechar"
                 className="absolute top-4 right-4 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-white/90 text-mg-ink shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)] backdrop-blur transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white tablet:top-5 tablet:right-5"
               >
                 <X className="size-5" />
               </Dialog.Close>
 
-              <div className="mg-swap-in min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:rgba(132,67,234,0.35)_transparent] [scrollbar-width:thin]">
+              {/* Keyed so another course starts from the top, with its first module open. */}
+              <div
+                key={course.id}
+                className="mg-swap-in min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:rgba(132,67,234,0.35)_transparent] [scrollbar-width:thin]"
+              >
                 {/* Cover: course artwork under a dark wash, title on top */}
                 <header className="relative isolate flex min-h-[230px] flex-col justify-end overflow-hidden px-6 pt-20 pb-7 text-white tablet:min-h-[280px] tablet:px-10 tablet:pb-9">
                   {course.image ? (
@@ -131,7 +199,12 @@ export function CourseDialog({
 
                 <StatBadges stats={course.stats} theme={theme} className="px-6 pt-7 tablet:px-10" />
 
-                <div className="grid gap-10 px-6 pt-8 pb-10 tablet:px-10 desktop:grid-cols-[1.2fr_1fr] desktop:gap-12">
+                <div
+                  className={cn(
+                    "grid gap-10 px-6 pt-8 pb-10 tablet:px-10 desktop:gap-12",
+                    course.consultants.length > 0 && "desktop:grid-cols-[1.4fr_1fr]",
+                  )}
+                >
                   <section aria-labelledby="mg-course-grade">
                     <h3 id="mg-course-grade" className="flex items-baseline gap-3 text-[20px] font-bold">
                       Grade do curso
@@ -139,59 +212,57 @@ export function CourseDialog({
                         {course.modules.length} módulos
                       </span>
                     </h3>
-                    <ol className="mt-6">
-                      {course.modules.map((module, i) => (
-                        <li key={module} className="relative flex gap-4 pb-6 last:pb-0">
-                          {i < course.modules.length - 1 && (
-                            <span
-                              className="absolute top-11 bottom-1 left-[19px] border-l-2 border-dashed opacity-40"
-                              style={{ borderColor: theme.color }}
-                              aria-hidden="true"
-                            />
-                          )}
-                          <span
-                            className="grid size-10 shrink-0 place-items-center rounded-full text-[15px] font-bold"
-                            style={{ backgroundColor: theme.tint, color: theme.color }}
-                          >
-                            {i + 1}
-                          </span>
-                          <div className="pt-0.5">
-                            <p className="text-[12px] font-semibold tracking-[0.1em] text-mg-muted uppercase">Módulo {i + 1}</p>
-                            <p className="mt-0.5 text-[16px] leading-[1.45] font-semibold text-mg-ink">{module}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
+                    <CourseModules course={course} theme={theme} />
                   </section>
 
-                  <section aria-labelledby="mg-course-professores">
-                    <h3 id="mg-course-professores" className="text-[20px] font-bold">
-                      {course.consultants.length > 1 ? "Professores" : "Professor"}
-                    </h3>
-                    <ul className="mt-5 flex flex-col gap-4">
-                      {course.consultants.map((person) => (
-                        <li key={person.name} className="flex items-center gap-4">
-                          <Image
-                            src={person.photo}
-                            alt=""
-                            width={64}
-                            height={64}
-                            className="size-16 shrink-0 rounded-[20px] bg-mg-lilac object-cover object-[50%_20%]"
-                          />
-                          <div className="min-w-0">
-                            <p className="text-[16px] leading-tight font-bold">{person.name}</p>
-                            <p className="mt-1 line-clamp-3 text-[13px] leading-[1.5] text-mg-muted">{person.title}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
+                  {course.consultants.length > 0 && (
+                    <section aria-labelledby="mg-course-professores">
+                      <h3 id="mg-course-professores" className="text-[20px] font-bold">
+                        {course.consultants.length > 1 ? "Professores" : "Professor"}
+                      </h3>
+                      <ul className="-mx-2.5 mt-3 flex flex-col gap-1">
+                        {course.consultants.map((person) => (
+                          <li key={person.id}>
+                            <button
+                              type="button"
+                              onClick={(event) => openProfile(person, event.currentTarget)}
+                              aria-haspopup="dialog"
+                              className="group flex w-full cursor-pointer items-center gap-4 rounded-[28px] p-2.5 text-left transition-colors hover:bg-mg-lilac focus-visible:outline-2 focus-visible:outline-mg-purple"
+                            >
+                              <ConsultantPhoto consultant={person} size={64} className="size-16 rounded-[20px] text-[18px]" />
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[16px] leading-tight font-bold">{person.name}</span>
+                                <span className="mt-1 block text-[13px] leading-[1.5] text-mg-muted">{person.bio}</span>
+                              </span>
+                              <span
+                                className="grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-90"
+                                style={{ backgroundColor: theme.tint, color: theme.color }}
+                              >
+                                <Plus className="size-4" aria-hidden="true" />
+                                <span className="sr-only">Ver perfil</span>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
                 </div>
               </div>
             </Dialog.Popup>
           )}
         </Dialog.Viewport>
       </Dialog.Portal>
+
+      {/* Inside the root so it counts as nested: Esc and clicks outside close only the profile. */}
+      <ConsultantDialog
+        consultant={profile}
+        open={profileOpen}
+        onOpenChange={setProfileOpen}
+        onClosed={() => setProfile(null)}
+        onCourseClick={showCourse}
+        returnFocus={profileOpenerRef}
+      />
     </Dialog.Root>
   );
 }

@@ -17,63 +17,6 @@ export const links = {
   video: "https://www.youtube-nocookie.com/embed/2HUE36-zVds?si=vOmxd8ygjwhISP9A&controls=0",
 };
 
-export type TrilhaSlug =
-  | "trilha-inovacao"
-  | "trilha-infancia"
-  | "trilha-skills"
-  | "trilha-inclusao"
-  | "trilha-gestao";
-
-/**
- * Single source for every learning track: the home cards and the /trilha-* pages both read
- * from here, so editing a title or description updates every place it appears.
- */
-export interface Trilha {
-  slug: TrilhaSlug;
-  title: string;
-  description: string;
-  href: string;
-}
-
-export const trilhas: Trilha[] = [
-  {
-    title: "Inovação",
-    description:
-      "Acesse tudo sobre metodologias ativas de aprendizagem, ferramentas digitais e os segredos da Nova Educação",
-    slug: "trilha-inovacao",
-    href: "/trilha-inovacao",
-  },
-  {
-    title: "Infância",
-    description: "Aprenda tudo sobre o universo da criança em seus primeiros ciclos de aprendizagem",
-    slug: "trilha-infancia",
-    href: "/trilha-infancia",
-  },
-  {
-    title: "Skills",
-    description: "Desenvolva suas competências técnicas e emocionais para brilhar na Nova Educação",
-    slug: "trilha-skills",
-    href: "/trilha-skills",
-  },
-  {
-    title: "Inclusão",
-    description: "Torne-se um professor preparado para a educação especial e inclusiva",
-    slug: "trilha-inclusao",
-    href: "/trilha-inclusao",
-  },
-  {
-    title: "Gestão",
-    description:
-      "Aprofunde suas habilidades e competências sobre liderança e gestão educacional. Prepare-se para o próximo nível!",
-    slug: "trilha-gestao",
-    href: "/trilha-gestao",
-  },
-];
-
-export function getTrilha(slug: string): Trilha | undefined {
-  return trilhas.find((trilha) => trilha.slug === slug);
-}
-
 export const subscriptionBenefits = [
   "Acesso imediato por um ano em todas as trilhas de aprendizagem;",
   "Certificado de conclusão em todos os cursos;",
@@ -98,3 +41,6 @@ export const certificateLaws = [
   "Decreto Presidencial nº 5.154/2004",
   "Normas da Resolução CNE nº 04/99 – MEC (art. 7º § 3º)",
 ];
+
+/** Id of a course's card on its track page. */
+export const courseAnchor = (courseId: number) => `curso-${courseId}`;

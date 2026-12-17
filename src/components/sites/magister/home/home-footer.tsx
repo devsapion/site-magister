@@ -1,11 +1,16 @@
 import Image from "next/image";
 import { withBasePath } from "@/lib/base-path";
+import type { Trilha } from "@/lib/magister/courses";
 import { cn } from "@/lib/utils";
-import { trilhas } from "../content";
 import { HOME, homeLinks, logos } from "./home-content";
 import { InstagramIcon, StoreBadges, TikTokIcon, YouTubeIcon } from "./ui";
 
-const columns: { title: string; links: { label: string; href: string; newTab?: boolean }[] }[] = [
+interface FooterColumn {
+  title: string;
+  links: { label: string; href: string; newTab?: boolean }[];
+}
+
+const footerColumns = (trilhas: Trilha[]): FooterColumn[] => [
   {
     title: "Plataforma",
     links: [
@@ -55,7 +60,7 @@ const supporters = [
 const heading = "text-[15px] font-bold text-white";
 const link = "text-[15px] text-white/70 transition-colors duration-300 hover:text-mg-mint";
 
-export function HomeFooter() {
+export function HomeFooter({ trilhas }: { trilhas: Trilha[] }) {
   return (
     <footer className="bg-mg-night text-white">
       <div className="mx-auto grid max-w-[1160px] gap-10 px-5 py-14 tablet:grid-cols-2 desktop:grid-cols-[1.2fr_1.1fr_0.8fr_1fr_1.2fr_1.3fr] desktop:gap-x-8 desktop:py-16">
@@ -65,7 +70,7 @@ export function HomeFooter() {
             Transformando o Brasil através da Nova Educação.
           </p>
         </div>
-        {columns.map((column) => (
+        {footerColumns(trilhas).map((column) => (
           <div key={column.title}>
             <p className={heading}>{column.title}</p>
             <ul className="mt-4 flex flex-col gap-3">
